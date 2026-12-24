@@ -4,7 +4,7 @@
 
 -- COMMAND ----------
 
-USE CATALOG hive_metastore;
+USE CATALOG workspace;
 
 CREATE TABLE IF NOT EXISTS smartphones
 (id INT, name STRING, brand STRING, year INT);
@@ -71,14 +71,14 @@ SHOW TABLES;
 
 -- COMMAND ----------
 
-CREATE GLOBAL TEMP VIEW global_temp_view_latest_phones
+CREATE TEMP VIEW global_temp_view_latest_phones
 AS SELECT * FROM smartphones
     WHERE year > 2020
     ORDER BY year DESC;
 
 -- COMMAND ----------
 
-SELECT * FROM global_temp.global_temp_view_latest_phones;
+SELECT * FROM global_temp_view_latest_phones;
 
 -- COMMAND ----------
 

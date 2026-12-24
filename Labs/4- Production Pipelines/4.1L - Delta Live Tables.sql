@@ -18,7 +18,8 @@
 
 -- COMMAND ----------
 
-SET datasets.path=dbfs:/mnt/DE-Associate/datasets/school;
+-- In the pipeline configuration, set datasets.path = /Volumes/workspace/demo_bookstore/labs/school
+-- (SET of arbitrary config keys is blocked on serverless compute)
 
 -- COMMAND ----------
 

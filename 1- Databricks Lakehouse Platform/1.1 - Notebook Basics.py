@@ -49,7 +49,7 @@ print(full_name)
 
 # COMMAND ----------
 
-# MAGIC %fs ls '/databricks-datasets'
+# MAGIC %fs ls '/Volumes/workspace/demo_bookstore/bookstore'
 
 # COMMAND ----------
 
@@ -61,7 +61,7 @@ dbutils.fs.help()
 
 # COMMAND ----------
 
-files = dbutils.fs.ls('/databricks-datasets')
+files = dbutils.fs.ls('/Volumes/workspace/demo_bookstore/bookstore')
 print(files)
 
 # COMMAND ----------

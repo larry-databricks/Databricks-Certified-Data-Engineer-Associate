@@ -31,7 +31,7 @@
 # COMMAND ----------
 
 dataset_source = f"{dataset_school}/enrollments-json-raw"
-schema_location = "dbfs:/mnt/DE-Associate/checkpoints/school/enrollments_stats"
+schema_location = f"{checkpoint_path}/enrollments_stats"
 
 
 (spark
@@ -66,7 +66,7 @@ schema_location = "dbfs:/mnt/DE-Associate/checkpoints/school/enrollments_stats"
 
 # COMMAND ----------
 
-checkpoint_path = "dbfs:/mnt/DE-Associate/checkpoints/school/enrollments_stats"
+checkpoint_path = "/Volumes/workspace/demo_bookstore/labs/checkpoints/school/enrollments_stats"
 
 query = (spark._________________
               ._________________

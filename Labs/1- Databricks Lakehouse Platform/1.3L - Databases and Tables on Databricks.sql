@@ -11,7 +11,7 @@
 
 -- COMMAND ----------
 
-USE CATALOG hive_metastore;
+USE CATALOG workspace;
 
 -- COMMAND ----------
 

@@ -1,4 +1,8 @@
 # Databricks notebook source
+# /// script
+# [tool.databricks.environment]
+# environment_version = "6"
+# ///
 def path_exists(path):
   try:
     dbutils.fs.ls(path)
@@ -25,12 +29,17 @@ def download_dataset(source, target):
 
 # COMMAND ----------
 
+display(dbutils.fs.ls("/Volumes/workspace/demo_bookstore/bookstore"))
+
+# COMMAND ----------
+
+print(123)
+
+# COMMAND ----------
+
 data_source_uri = "s3://dalhussein-courses/datasets/bookstore/v1/"
-dataset_bookstore = 'dbfs:/mnt/demo-datasets/bookstore'
-data_catalog = 'hive_metastore'
-spark.conf.set(f"dataset.bookstore", dataset_bookstore)
-spark.conf.set("fs.s3a.endpoint", "s3.eu-west-3.amazonaws.com")
-spark.conf.set("fs.s3a.aws.credentials.provider", "org.apache.hadoop.fs.s3a.AnonymousAWSCredentialsProvider")
+dataset_bookstore = "/Volumes/workspace/demo_bookstore/bookstore"
+data_catalog = "workspace"
 
 # COMMAND ----------
 

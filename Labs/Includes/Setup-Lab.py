@@ -1,11 +1,10 @@
 # Databricks notebook source
 data_source_uri = "s3://dalhussein-courses/datasets/school/v1/"
-dataset_school = 'dbfs:/mnt/DE-Associate/datasets/school'
-checkpoint_path = 'dbfs:/mnt/DE-Associate/checkpoints/school'
-dlt_path = 'dbfs:/mnt/DE-Associate/dlt/school'
+dataset_school = '/Volumes/workspace/demo_bookstore/labs/school'
+checkpoint_path = '/Volumes/workspace/demo_bookstore/labs/checkpoints/school'
+dlt_path = '/Volumes/workspace/demo_bookstore/labs/dlt/school'
 db_name = 'DE_Associate_School'
 dlt_db_name = 'DE_Associate_School_DLT'
-spark.conf.set(f"dataset.school", dataset_school)
 
 # COMMAND ----------
 
@@ -70,7 +69,7 @@ def get_index(dir):
 
 # COMMAND ----------
 
-def set_current_schema(schema_name, catalog_name='hive_metastore'):
+def set_current_schema(schema_name, catalog_name='workspace'):
     spark.sql(f"USE CATALOG {catalog_name}")
     spark.sql(f"CREATE SCHEMA IF NOT EXISTS {schema_name}")
     spark.sql(f"USE {schema_name}")

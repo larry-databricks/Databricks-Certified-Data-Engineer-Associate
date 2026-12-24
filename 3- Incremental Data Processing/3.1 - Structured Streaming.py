@@ -79,7 +79,7 @@
       .writeStream  
       .trigger(processingTime='4 seconds')
       .outputMode("complete")
-      .option("checkpointLocation", "dbfs:/mnt/demo/author_counts_checkpoint")
+      .option("checkpointLocation", "/Volumes/workspace/demo_bookstore/bookstore/checkpoints/author_counts_checkpoint")
       .table("author_counts")
 )
 
@@ -121,7 +121,7 @@
       .writeStream           
       .trigger(availableNow=True)
       .outputMode("complete")
-      .option("checkpointLocation", "dbfs:/mnt/demo/author_counts_checkpoint")
+      .option("checkpointLocation", "/Volumes/workspace/demo_bookstore/bookstore/checkpoints/author_counts_checkpoint")
       .table("author_counts")
       .awaitTermination()
 )

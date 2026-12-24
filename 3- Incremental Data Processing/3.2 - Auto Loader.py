@@ -31,10 +31,10 @@ display(files)
 (spark.readStream
         .format("cloudFiles")
         .option("cloudFiles.format", "parquet")
-        .option("cloudFiles.schemaLocation", "dbfs:/mnt/demo/orders_checkpoint")
+        .option("cloudFiles.schemaLocation", "/Volumes/workspace/demo_bookstore/bookstore/checkpoints/orders_checkpoint")
         .load(f"{dataset_bookstore}/orders-raw")
       .writeStream
-        .option("checkpointLocation", "dbfs:/mnt/demo/orders_checkpoint")
+        .option("checkpointLocation", "/Volumes/workspace/demo_bookstore/bookstore/checkpoints/orders_checkpoint")
         .table("orders_updates")
 )
 
@@ -92,4 +92,4 @@ display(files)
 
 # COMMAND ----------
 
-dbutils.fs.rm("dbfs:/mnt/demo/orders_checkpoint", True)
+dbutils.fs.rm("/Volumes/workspace/demo_bookstore/bookstore/checkpoints/orders_checkpoint", True)

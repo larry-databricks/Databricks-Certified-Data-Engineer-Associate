@@ -31,7 +31,7 @@
 # COMMAND ----------
 
 dataset_source = f"{dataset_school}/enrollments-json-raw"
-bronze_checkpoint_path = "dbfs:/mnt/DE-Associate/checkpoints/school/bronze"
+bronze_checkpoint_path = f"{checkpoint_path}/bronze"
 schema_location = bronze_checkpoint_path
 
 (spark.readStream
@@ -82,7 +82,7 @@ schema_location = bronze_checkpoint_path
 
 # COMMAND ----------
 
-silver_checkpoint_path = "dbfs:/mnt/DE-Associate/checkpoints/school/silver"
+silver_checkpoint_path = f"{checkpoint_path}/silver"
 
 (spark.table("bronze_cleaned_tmp")
         .___________________
@@ -125,7 +125,7 @@ silver_checkpoint_path = "dbfs:/mnt/DE-Associate/checkpoints/school/silver"
 
 # COMMAND ----------
 
-gold_checkpoint_path = "dbfs:/mnt/DE-Associate/checkpoints/school/gold_enrollments_stats"
+gold_checkpoint_path = f"{checkpoint_path}/gold_enrollments_stats"
 
 query = (spark.table("enrollments_per_student_tmp_vw")
               .writeStream

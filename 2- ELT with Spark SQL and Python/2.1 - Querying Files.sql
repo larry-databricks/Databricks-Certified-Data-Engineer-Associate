@@ -22,25 +22,53 @@
 
 -- COMMAND ----------
 
-SELECT * FROM json.`${dataset.bookstore}/customers-json/export_001.json`
+-- MAGIC %python
+-- MAGIC spark.sql(f"""
+-- MAGIC SELECT * 
+-- MAGIC FROM json.`{dataset_bookstore}/customers-json/export_001.json`
+-- MAGIC """).display()
 
 -- COMMAND ----------
 
-SELECT * FROM json.`${dataset.bookstore}/customers-json/export_*.json`
+-- MAGIC %python
+-- MAGIC spark.sql(f"""
+-- MAGIC SELECT * 
+-- MAGIC FROM json.`{dataset_bookstore}/customers-json/export_*.json`
+-- MAGIC """).display()
 
 -- COMMAND ----------
 
-SELECT * FROM json.`${dataset.bookstore}/customers-json`
+-- MAGIC %python
+-- MAGIC display(
+-- MAGIC     spark.sql(
+-- MAGIC         f"""
+-- MAGIC         SELECT * 
+-- MAGIC         FROM json.`{dataset_bookstore}/customers-json`
+-- MAGIC         """)
+-- MAGIC )
 
 -- COMMAND ----------
 
-SELECT count(*) FROM json.`${dataset.bookstore}/customers-json`
+-- MAGIC %python
+-- MAGIC display(
+-- MAGIC     spark.sql(
+-- MAGIC         f"""
+-- MAGIC         SELECT count(*)
+-- MAGIC         FROM json.`{dataset_bookstore}/customers-json`
+-- MAGIC         """)
+-- MAGIC )
 
 -- COMMAND ----------
 
- SELECT *,
-    input_file_name() source_file
-  FROM json.`${dataset.bookstore}/customers-json`;
+-- MAGIC  %python
+-- MAGIC display(
+-- MAGIC     spark.sql(
+-- MAGIC         f"""
+-- MAGIC         SELECT *,
+-- MAGIC             _metadata.file_name AS source_file
+-- MAGIC         FROM json.`${dataset.bookstore}/customers-json`
+-- MAGIC         """)
+-- MAGIC )
 
 -- COMMAND ----------
 

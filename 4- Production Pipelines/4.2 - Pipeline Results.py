@@ -5,4 +5,4 @@
 # COMMAND ----------
 
 # MAGIC %sql
-# MAGIC SELECT * FROM <catalog_name>.bookstore_etl.cn_daily_customer_books
+# MAGIC SELECT * FROM workspace.bookstore_etl.cn_daily_customer_books
